@@ -1,0 +1,58 @@
+Algorithme SommeElementsDistincts
+
+// Déclaration des variables
+Var
+    T1, T2 : Tableau[1..100] d'entier
+    n1, n2, i, j, somme : entier
+    estUnique : booléen
+
+Début
+    // Initialisation
+    somme ← 0
+
+    // Saisie du premier tableau
+    Ecrire("Donner le nombre d'éléments dans le premier tableau :")
+    Lire(n1)
+    Pour i de 1 à n1 Faire
+        Ecrire("T1[", i, "] = ")
+        Lire(T1[i])
+    FinPour
+
+    // Saisie du second tableau
+    Ecrire("Donner le nombre d'éléments dans le deuxième tableau :")
+    Lire(n2)
+    Pour i de 1 à n2 Faire
+        Ecrire("T2[", i, "] = ")
+        Lire(T2[i])
+    FinPour
+
+    // Vérifier les éléments uniques dans T1 (non présents dans T2)
+    Pour i de 1 à n1 Faire
+        estUnique ← vrai
+        Pour j de 1 à n2 Faire
+            Si T1[i] = T2[j] Alors
+                estUnique ← faux
+            FinSi
+        FinPour
+        Si estUnique Alors
+            somme ← somme + T1[i]
+        FinSi
+    FinPour
+
+    // Vérifier les éléments uniques dans T2 (non présents dans T1)
+    Pour i de 1 à n2 Faire
+        estUnique ← vrai
+        Pour j de 1 à n1 Faire
+            Si T2[i] = T1[j] Alors
+                estUnique ← faux
+            FinSi
+        FinPour
+        Si estUnique Alors
+            somme ← somme + T2[i]
+        FinSi
+    FinPour
+
+    // Affichage du résultat
+    Ecrire("La somme des éléments distincts est : ", somme)
+
+Fin
